@@ -24,7 +24,22 @@
       </div>
     </section>
     <section class="booking-section section--space"><div class="container booking-layout">
-      <div class="booking-copy reveal"><p class="eyebrow">Tešíme sa na vás</p><h2>Napíšte nám.<br><span>Tešíme sa na vás.</span></h2><p>Vyplňte dátumy, počet hostí a kontaktné údaje. Celý objekt sa prenajíma pre 15 až 19 osôb; minimálne dĺžka pobytu je 2 noci nedeľa–streda alebo 3 noci štvrtok–sobota.</p><p>Do správy môžete doplniť požiadavky na kúpaciu kaďu, saunu, detskú postieľku alebo jedálenskú stoličku.</p><div class="booking-contact"><span aria-hidden="true">✉</span><span><small>Napíšte nám</small><a href="mailto:chata.Terchova@gmail.com">chata.Terchova@gmail.com</a></span></div></div>
+      <div class="booking-copy reveal">
+        <p class="eyebrow">Tešíme sa na vás</p>
+        <h2>Napíšte nám.<br><span>Tešíme sa na vás.</span></h2>
+        <p>Vyplňte dátumy, počet hostí a kontaktné údaje. Celý objekt sa prenajíma pre 15 až 19 osôb; minimálne dĺžka pobytu je 2 noci nedeľa–streda alebo 3 noci štvrtok–sobota.</p>
+        <p>Do správy môžete doplniť požiadavky na kúpaciu kaďu, saunu, detskú postieľku alebo jedálenskú stoličku.</p>
+        <div class="booking-contact"><span aria-hidden="true">✉</span><span><small>Napíšte nám</small><a href="mailto:chata.Terchova@gmail.com">chata.Terchova@gmail.com</a></span></div>
+        <div class="booking-calendar" aria-labelledby="availability-title">
+          <div class="booking-calendar__header">
+            <button class="booking-calendar__nav" id="calendar-prev" type="button" aria-label="Predchádzajúci mesiac">‹</button>
+            <h3 id="availability-title">Obsadenosť chaty</h3>
+            <button class="booking-calendar__nav" id="calendar-next" type="button" aria-label="Nasledujúci mesiac">›</button>
+          </div>
+          <div class="booking-calendar__month" id="booking-calendar-month" aria-live="polite"></div>
+          <div class="booking-calendar__legend"><span><i class="booking-calendar__key booking-calendar__key--available"></i> Voľné – kliknite na príchod</span><span><i class="booking-calendar__key booking-calendar__key--occupied"></i> Obsadené</span></div>
+        </div>
+      </div>
       <form class="booking-form reveal" id="booking-form">
         <div class="form-row"><label for="arrival">Príchod<input id="arrival" name="arrival" type="date" required></label><label for="departure">Odchod<input id="departure" name="departure" type="date" required></label></div>
         <p class="stay-summary" id="stay-summary" aria-live="polite">Vyberte dátum príchodu a odchodu.</p>

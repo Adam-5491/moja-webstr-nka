@@ -183,6 +183,27 @@ h1, h2, h3 { color: var(--navy); font-family: "Playfair Display", Georgia, "Time
 .form-notice { margin: .8rem 0 0; color: var(--muted); font-size: .68rem; line-height: 1.6; text-align: center; }
 .form-notice--error { color: #b42318; font-weight: 700; }
 .booking-form input.is-invalid, .booking-form select.is-invalid { border-color: #d92d20; box-shadow: 0 0 0 3px rgb(217 45 32 / 10%); }
+.booking-calendar { margin-top: 1.8rem; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: white; box-shadow: 0 12px 32px rgb(16 45 83 / 6%); }
+.booking-calendar__header { display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; border-bottom: 1px solid var(--line); }
+.booking-calendar__header h3 { margin: 0; color: var(--navy); font-size: 1rem; text-align: center; }
+.booking-calendar__nav { width: 42px; height: 42px; border: 0; color: var(--navy); background: white; font-size: 1.5rem; cursor: pointer; }
+.booking-calendar__nav:hover, .booking-calendar__nav:focus-visible { color: var(--green-dark); background: #f4f7f2; }
+.booking-calendar__month { padding: .75rem; }
+.booking-calendar__month-title { margin: 0 0 .65rem; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; text-align: center; }
+.booking-calendar__weekdays, .booking-calendar__days { display: grid; grid-template-columns: repeat(7, 1fr); }
+.booking-calendar__weekdays span { padding: .25rem 0; color: var(--muted); font-size: .62rem; font-weight: 800; text-align: center; text-transform: uppercase; }
+.booking-calendar__day { aspect-ratio: 1; display: grid; margin: 1px; place-items: center; border: 0; border-radius: 50%; color: var(--text); background: transparent; font-size: .72rem; }
+.booking-calendar__day--past { color: #bdc2bc; }
+.booking-calendar__day--occupied { color: white; background: #a75d58; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 35%); }
+.booking-calendar__day--today { box-shadow: inset 0 0 0 2px var(--green-dark); font-weight: 800; }
+.booking-calendar__day--available { cursor: pointer; }
+.booking-calendar__day--available:hover, .booking-calendar__day--available:focus-visible { color: white; background: var(--green-dark); outline: none; }
+.booking-calendar__day--selected { color: white; background: var(--navy); box-shadow: 0 0 0 2px rgb(22 38 32 / 12%); font-weight: 800; }
+.booking-calendar__legend { display: flex; justify-content: center; gap: 1.25rem; padding: .65rem .75rem .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .68rem; }
+.booking-calendar__legend span { display: flex; align-items: center; gap: .35rem; }
+.booking-calendar__key { width: 10px; height: 10px; display: inline-block; border-radius: 50%; }
+.booking-calendar__key--available { border: 1px solid #bdcbb5; background: white; }
+.booking-calendar__key--occupied { background: #a75d58; }
 
 .site-footer { padding-top: 3.4rem; color: rgb(255 255 255 / 75%); background: var(--navy); }
 .footer-main { display: grid; grid-template-columns: 1.2fr 1fr .8fr; gap: 3rem; padding-bottom: 2.8rem; }
@@ -271,6 +292,13 @@ h1, h2, h3 { color: var(--navy); font-family: "Playfair Display", Georgia, "Time
   .pricing-section__inner { grid-template-columns: 1fr; gap: 2rem; }
   .price-card { padding: 1.5rem; }
   .price-card__photo { width: calc(100% + 3rem); margin: -1.5rem -1.5rem 1.25rem; height: 170px; }
+  .pricing-details__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .pricing-table-card > .eyebrow { margin-inline: 1rem; }
+  .pricing-table-card h3 { margin-inline: 1rem; }
+  .pricing-table th { padding: .75rem 1rem; }
+  .pricing-table td { padding: .85rem 1rem; }
+  .pricing-table td strong { font-size: .9rem; }
+  .pricing-table-note { padding-inline: 1rem; }
   .booking-layout { grid-template-columns: 1fr; gap: 2rem; }
   .booking-copy { padding-top: 0; }
   .booking-form { padding: 1.25rem; }
@@ -342,6 +370,32 @@ h1, h2, h3 { color: var(--navy); font-family: "Playfair Display", Georgia, "Time
 .booking-form { border-radius: 10px; box-shadow: 0 20px 50px rgb(16 45 83 / 8%); }
 .booking-form input, .booking-form select, .booking-form textarea { border-radius: 6px; background: #fbfcfb; }
 .location-panel { border-radius: 10px; box-shadow: 0 14px 40px rgb(16 45 83 / 5%); }
+
+.location-card {
+  display: grid;
+  grid-template-columns: minmax(280px, .78fr) minmax(0, 1.22fr);
+  min-height: 430px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 18px 45px rgb(16 45 83 / 8%);
+}
+.location-card__copy { align-self: center; padding: clamp(2rem, 5vw, 4rem); }
+.location-card__copy h2 { margin-bottom: 1rem; font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.12; }
+.location-card__copy h2 span { color: var(--green-dark); }
+.location-card__copy > p:not(.eyebrow) { max-width: 440px; margin-bottom: 1.35rem; font-size: .9rem; }
+.location-card__details { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.5rem; }
+.location-card__details > span { display: grid; width: 44px; height: 44px; flex: 0 0 44px; place-items: center; border-radius: 50%; color: var(--green-dark); background: #edf5e8; font-size: 1.25rem; }
+.location-card__details strong, .location-card__details small { display: block; }
+.location-card__details strong { color: var(--navy); font-size: .84rem; }
+.location-card__details small { color: var(--muted); font-size: .72rem; }
+.location-card__map { position: relative; min-height: 430px; background: #dfe8dd; }
+.location-card__map iframe { width: 100%; height: 100%; display: block; border: 0; }
+.location-card__pin { position: absolute; left: 50%; top: 50%; display: flex; align-items: center; gap: .55rem; padding: .65rem .85rem; border: 1px solid rgb(255 255 255 / 60%); border-radius: 999px; color: white; background: var(--navy); box-shadow: 0 8px 22px rgb(22 38 32 / 24%); transform: translate(-50%, -50%); pointer-events: none; }
+.location-card__pin span { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; color: var(--navy); background: #dceabd; }
+.location-card__pin strong { white-space: nowrap; font-size: .72rem; }
+.location-section { padding-top: 90px; padding-bottom: 30px; }
 .site-footer { background: linear-gradient(135deg, #102d53 0%, #163859 100%); }
 .page-hero { position: relative; min-height: 420px; display: flex; align-items: center; overflow: hidden; isolation: isolate; background: var(--navy); }
 .page-hero__image { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
@@ -371,6 +425,22 @@ h1, h2, h3 { color: var(--navy); font-family: "Playfair Display", Georgia, "Time
 .steps-list li::before { grid-row: span 2; display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 50%; color: var(--green-dark); background: #f0f7e9; content: "0" counter(steps); font-size: .75rem; font-weight: 800; }
 .steps-list strong { color: var(--navy); font-size: .9rem; }
 .steps-list span { color: var(--text); font-size: .82rem; }
+.pricing-details { background: white; }
+.pricing-details__grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: clamp(2.5rem, 7vw, 5rem); }
+.pricing-rules h2 { margin-bottom: 1.8rem; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 500; letter-spacing: -.05em; line-height: 1.12; }
+.pricing-rules h2 span { color: var(--green-dark); }
+.pricing-table-card { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfa; box-shadow: 0 16px 40px rgb(16 45 83 / 6%); }
+.pricing-table-card > .eyebrow { margin: 1.5rem 1.5rem .5rem; }
+.pricing-table-card h3 { margin: 0 1.5rem 1.25rem; color: var(--navy); font-size: 1.25rem; }
+.pricing-table { width: 100%; border-collapse: collapse; background: white; }
+.pricing-table th { padding: .85rem 1.5rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); background: #f4f7f2; font-size: .68rem; letter-spacing: .08em; text-align: left; text-transform: uppercase; }
+.pricing-table th:last-child, .pricing-table td:last-child { text-align: right; white-space: nowrap; }
+.pricing-table td { padding: .9rem 1.5rem; border-bottom: 1px solid var(--line); color: var(--navy); font-size: .82rem; }
+.pricing-table td small { color: var(--muted); font-size: .72rem; }
+.pricing-table td strong { color: var(--green-dark); font-size: 1rem; }
+.pricing-table tbody tr:last-child td { border-bottom: 0; }
+.pricing-table-note { margin: 0; padding: 1rem 1.5rem; border-top: 1px solid var(--line); color: var(--muted); background: #fbfcfa; font-size: .72rem; line-height: 1.6; }
+.pricing-details__action { margin-top: 2.5rem; text-align: center; }
 .about-page { padding-block: 90px; }
 .location-panel { display: grid; grid-template-columns: 1fr 240px; align-items: center; gap: 2rem; padding: 2.5rem; border: 1px solid var(--line); background: white; }
 .location-panel p:last-child { max-width: 580px; margin-bottom: 0; font-size: .9rem; }
@@ -443,11 +513,16 @@ h1, h2, h3 { color: var(--navy); font-family: "Playfair Display", Georgia, "Time
 @media (max-width: 900px) {
   .equipment-card > img { height: 220px; }
   .photo-gallery--home { grid-auto-rows: 160px; }
+  .location-card { grid-template-columns: 1fr 1.25fr; }
 }
 @media (max-width: 700px) {
   .hero { min-height: 690px; }
   .hero__scene::before { background: linear-gradient(180deg, rgb(18 31 27 / 43%) 0%, rgb(18 31 27 / 25%) 56%, rgb(18 31 27 / 55%) 100%); }
   .hero__card { background: rgb(255 255 255 / 92%); }
+  .location-card { grid-template-columns: 1fr; }
+  .location-card__copy { padding: 1.6rem; }
+  .location-card__map { min-height: 330px; }
+  .location-section { padding-top: 70px; padding-bottom: 10px; }
   .photo-gallery--home { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 145px; }
   .gallery-item--wide { grid-row: span 2; }
   .gallery-lightbox { width: calc(100% - 1rem); padding: 3rem .6rem 1rem; }

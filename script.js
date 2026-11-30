@@ -5,6 +5,14 @@ const arrivalInput = document.querySelector("#arrival");
 const departureInput = document.querySelector("#departure");
 const staySummary = document.querySelector("#stay-summary");
 const formNotice = document.querySelector("#form-notice");
+const occupiedRanges = [
+  { start: "2026-12-03", end: "2026-12-06" },
+  { start: "2026-12-10", end: "2026-12-13" },
+  { start: "2026-12-17", end: "2026-12-20" },
+  { start: "2026-12-31", end: "2027-01-03" },
+  { start: "2026-12-22", end: "2026-12-27" },
+  { start: "2027-01-28", end: "2027-01-31" },
+];
 
 document.documentElement.classList.add("js-ready");
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
@@ -41,6 +49,17 @@ if (arrivalInput && departureInput && staySummary) {
       staySummary.textContent = "Dátum odchodu musí byť neskôr ako dátum príchodu.";
       return;
     }
+
+    if (arrivalInput.value && departureInput.value) {
+      const overlapsOccupiedTerm = occupiedRanges.some((range) =>
+        arrivalInput.value < range.end && departureInput.value > range.start
+      );
+      if (overlapsOccupiedTerm) {
+        departureInput.setCustomValidity("Vybraný pobyt zasahuje do obsadeného termínu.");
+        staySummary.textContent = "Vybraný termín zasahuje do obsadenej časti kalendára.";
+        return;
+      }
+    }
     departureInput.setCustomValidity("");
 
     if (!arrivalInput.value || !departureInput.value) {
@@ -56,6 +75,97 @@ if (arrivalInput && departureInput && staySummary) {
 
   arrivalInput.addEventListener("change", updateStay);
   departureInput.addEventListener("change", updateStay);
+}
+
+const calendarMonth = document.querySelector("#booking-calendar-month");
+const calendarPrev = document.querySelector("#calendar-prev");
+const calendarNext = document.querySelector("#calendar-next");
+
+if (calendarMonth) {
+  const weekdays = ["Po", "Ut", "St", "Št", "Pi", "So", "Ne"];
+  const monthNames = ["Január", "Február", "Marec", "Apríl", "Máj", "Jún", "Júl", "August", "September", "Október", "November", "December"];
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  let displayedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+
+  const toDateKey = (date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  };
+
+  const isOccupied = (date) => {
+    const key = toDateKey(date);
+    return occupiedRanges.some((range) => key >= range.start && key <= range.end);
+  };
+
+  const renderCalendar = () => {
+    const year = displayedMonth.getFullYear();
+    const month = displayedMonth.getMonth();
+    const firstDay = new Date(year, month, 1);
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const mondayOffset = (firstDay.getDay() + 6) % 7;
+    let html = `<p class="booking-calendar__month-title">${monthNames[month]} ${year}</p>`;
+    html += `<div class="booking-calendar__weekdays">${weekdays.map((day) => `<span>${day}</span>`).join("")}</div>`;
+    html += `<div class="booking-calendar__days">`;
+
+    for (let index = 0; index < mondayOffset; index += 1) {
+      html += `<span></span>`;
+    }
+
+    for (let day = 1; day <= daysInMonth; day += 1) {
+      const date = new Date(year, month, day);
+      const occupied = isOccupied(date);
+      const past = date < today;
+      const classes = ["booking-calendar__day"];
+      if (past) classes.push("booking-calendar__day--past");
+      if (occupied) classes.push("booking-calendar__day--occupied");
+      if (!past && !occupied) classes.push("booking-calendar__day--available");
+      if (toDateKey(date) === toDateKey(today)) classes.push("booking-calendar__day--today");
+      if (arrivalInput?.value === toDateKey(date)) classes.push("booking-calendar__day--selected");
+      const label = `${day}. ${monthNames[month]} ${year}${occupied ? ", obsadené" : past ? ", minulý deň" : ", voľné"}`;
+      const selectable = !past && !occupied;
+      html += `<${selectable ? "button type=\"button\"" : "span"} class="${classes.join(" ")}" data-calendar-date="${toDateKey(date)}" aria-label="${label}"${occupied ? ' aria-current="date"' : ""}${selectable ? "" : ' aria-disabled="true"'}>${day}</${selectable ? "button" : "span"}>`;
+    }
+
+    html += `</div>`;
+    calendarMonth.innerHTML = html;
+  };
+
+  calendarPrev?.addEventListener("click", () => {
+    displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() - 1, 1);
+    renderCalendar();
+  });
+
+  calendarNext?.addEventListener("click", () => {
+    displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 1);
+    renderCalendar();
+  });
+
+  calendarMonth.addEventListener("click", (event) => {
+    const dayButton = event.target instanceof Element
+      ? event.target.closest("[data-calendar-date]")
+      : null;
+    if (!dayButton || !(dayButton instanceof HTMLButtonElement) || !arrivalInput || !departureInput) return;
+
+    const selectedDate = dayButton.dataset.calendarDate;
+    if (!selectedDate) return;
+
+    if (!arrivalInput.value || (departureInput.value && selectedDate <= arrivalInput.value)) {
+      arrivalInput.value = selectedDate;
+      departureInput.value = "";
+      departureInput.min = selectedDate;
+      arrivalInput.dispatchEvent(new Event("change", { bubbles: true }));
+    } else if (selectedDate > arrivalInput.value) {
+      departureInput.value = selectedDate;
+      departureInput.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    renderCalendar();
+    (departureInput.value ? departureInput : arrivalInput).focus();
+  });
+
+  renderCalendar();
 }
 
 if (bookingForm && formNotice) {
