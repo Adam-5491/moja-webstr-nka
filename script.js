@@ -129,6 +129,69 @@ if (bookingForm && formNotice) {
   });
 }
 
+const gallery = document.querySelector(".photo-gallery--home");
+const lightbox = document.querySelector("#gallery-lightbox");
+if (gallery && lightbox instanceof HTMLDialogElement) {
+  const filters = document.querySelectorAll("[data-gallery-filter]");
+  const image = lightbox.querySelector(".gallery-lightbox__image");
+  const caption = lightbox.querySelector(".gallery-lightbox__caption");
+  const closeButton = lightbox.querySelector(".gallery-lightbox__close");
+  const previousButton = lightbox.querySelector(".gallery-lightbox__nav--previous");
+  const nextButton = lightbox.querySelector(".gallery-lightbox__nav--next");
+  let visibleItems = Array.from(gallery.querySelectorAll(".gallery-item"));
+  let currentIndex = 0;
+  let activeFilter = "all";
+
+  const updateGallery = () => {
+    visibleItems = Array.from(gallery.querySelectorAll(".gallery-item")).filter((item) => {
+      const isVisible = activeFilter === "all" || item.dataset.category === activeFilter;
+      item.hidden = !isVisible;
+      return isVisible;
+    });
+  };
+
+  const showImage = (index) => {
+    currentIndex = (index + visibleItems.length) % visibleItems.length;
+    const item = visibleItems[currentIndex];
+    const thumbnail = item.querySelector("img");
+    image.src = thumbnail.currentSrc || thumbnail.src;
+    image.alt = thumbnail.alt;
+    caption.textContent = item.querySelector("span").textContent;
+  };
+
+  filters.forEach((filter) => {
+    filter.addEventListener("click", () => {
+      activeFilter = filter.dataset.galleryFilter;
+      filters.forEach((button) => {
+        const isActive = button === filter;
+        button.classList.toggle("is-active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+      updateGallery();
+    });
+  });
+
+  gallery.addEventListener("click", (event) => {
+    const item = event.target instanceof Element ? event.target.closest(".gallery-item") : null;
+    if (!item || !visibleItems.length) return;
+    showImage(visibleItems.indexOf(item));
+    lightbox.showModal();
+    closeButton.focus();
+  });
+
+  closeButton.addEventListener("click", () => lightbox.close());
+  previousButton.addEventListener("click", () => showImage(currentIndex - 1));
+  nextButton.addEventListener("click", () => showImage(currentIndex + 1));
+  lightbox.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") showImage(currentIndex - 1);
+    if (event.key === "ArrowRight") showImage(currentIndex + 1);
+  });
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+  updateGallery();
+}
+
 const revealElements = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
