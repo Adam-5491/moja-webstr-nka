@@ -77,7 +77,7 @@ if (bookingForm && formNotice) {
       "",
       String(formData.get("message") || ""),
     ].join("\n");
-    const mailto = `mailto:rezervacie@example.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const mailto = `mailto:chata.Terchova@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     formNotice.textContent = "Otvárame e-mailový program s pripraveným dopytom. Rezervácia bude platná až po potvrdení.";
     window.location.href = mailto;
