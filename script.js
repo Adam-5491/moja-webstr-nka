@@ -59,8 +59,53 @@ if (arrivalInput && departureInput && staySummary) {
 }
 
 if (bookingForm && formNotice) {
+  const emailInput = bookingForm.querySelector("#email");
+  const guestsInput = bookingForm.querySelector("#guests");
+
+  if (emailInput) {
+    emailInput.addEventListener("input", () => {
+      emailInput.setCustomValidity("");
+      if (emailInput.value.trim() && emailInput.validity.typeMismatch) {
+        emailInput.setCustomValidity("Zadajte platný e-mail, napríklad meno@domena.sk.");
+      }
+      emailInput.classList.remove("is-invalid");
+      formNotice.classList.remove("form-notice--error");
+    });
+  }
+
+  if (guestsInput) {
+    guestsInput.addEventListener("change", () => {
+      guestsInput.setCustomValidity("");
+      guestsInput.classList.remove("is-invalid");
+      formNotice.classList.remove("form-notice--error");
+    });
+  }
+
+  bookingForm.addEventListener("invalid", (event) => {
+    if (!(event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement)) return;
+    event.target.classList.add("is-invalid");
+    if (event.target.id === "email") {
+      formNotice.textContent = "Zadajte platný e-mail, na ktorý vám môžeme potvrdiť rezerváciu.";
+    } else if (event.target.id === "guests") {
+      formNotice.textContent = "Vyberte počet hostí.";
+    }
+    formNotice.classList.add("form-notice--error");
+  }, true);
+
   bookingForm.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (emailInput) {
+      if (!emailInput.value.trim()) {
+        emailInput.setCustomValidity("Zadajte svoj e-mail.");
+      } else if (emailInput.validity.typeMismatch) {
+        emailInput.setCustomValidity("Zadajte platný e-mail, napríklad meno@domena.sk.");
+      } else {
+        emailInput.setCustomValidity("");
+      }
+    }
+    if (guestsInput) {
+      guestsInput.setCustomValidity(guestsInput.value ? "" : "Vyberte počet hostí.");
+    }
     if (!bookingForm.reportValidity()) return;
 
     const formData = new FormData(bookingForm);
